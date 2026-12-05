@@ -1,0 +1,16 @@
+# Parts of usernames that are refused (checked in lowercase, anywhere in the name).
+fuck
+shit
+cunt
+bitch
+whore
+nazi
+hitler
+rape
+pedo
+porn
+nigg
+fagg
+retard
+kill_yourself
+kys_

@@ -1,0 +1,76 @@
+name: ci
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ubuntu-24.04
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env: { POSTGRES_USER: arcade, POSTGRES_PASSWORD: ci-only-password, POSTGRES_DB: arcade }
+        ports: ["5432:5432"]
+        options: --health-cmd "pg_isready -U arcade" --health-interval 3s --health-retries 20
+      redis:
+        image: redis:8-alpine
+        ports: ["6379:6379"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - uses: actions/setup-node@v4
+        with: { node-version: "22", cache: npm, cache-dependency-path: frontend/package-lock.json }
+      - name: Set up one virtual environment per service
+        run: |
+          for s in gateway mystery kitchen quiz; do
+            python -m venv $s/.venv && $s/.venv/bin/pip install -q -r $s/requirements.txt
+          done
+      - name: Unit tests (practice model, no API key)
+        env:
+          TEST_DATABASE_URL: postgresql+psycopg://arcade:ci-only-password@127.0.0.1:5432/arcade
+          TEST_REDIS_URL: redis://127.0.0.1:6379/1
+          REDIS_TEST_URL: redis://127.0.0.1:6379/2
+        run: |
+          for s in gateway mystery kitchen quiz; do
+            (cd $s && .venv/bin/python -m pytest -q -p no:logging tests)
+          done
+      - name: Evaluation harness (fails the build on any safety case)
+        run: python evals/run.py --model fake --save ci-${{ github.run_id }}
+      - name: Nuxt build
+        run: cd frontend && npm ci && npx nuxt build
+      - name: Dependency audit
+        run: |
+          for s in gateway mystery kitchen quiz; do $s/.venv/bin/pip install -q pip-audit && $s/.venv/bin/pip-audit -r $s/requirements.txt || true; done
+          cd frontend && npm audit --omit=dev || true
+
+  compose:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Start the whole system with the practice model
+        env: { LLM_PROVIDER: fake }
+        run: |
+          docker compose up -d --build
+          for i in $(seq 1 150); do curl -s http://localhost:3100/api/health | grep -q '"mystery":true,"kitchen":true,"quiz":true' && break; sleep 2; done
+          curl -s http://localhost:3100/api/health
+      - name: Sign up, sign in and play through the page
+        run: python3 scripts/e2e_check.py http://localhost:3100
+      - name: Games are not reachable from outside Docker
+        run: |
+          for port in 8300 8301 8302 8303 5432 6379; do
+            if curl -s -m 2 http://127.0.0.1:$port/ >/dev/null; then echo "port $port is open"; exit 1; fi
+          done
+      - name: Logs are structured and hold no secrets
+        if: always()
+        run: |
+          docker compose logs gateway mystery kitchen quiz > all.log
+          if grep -E "Arcade-Test-|argon2id|\"password\":" all.log; then echo "secret in logs"; exit 1; fi
+      - name: Stop
+        if: always()
+        run: docker compose down -v

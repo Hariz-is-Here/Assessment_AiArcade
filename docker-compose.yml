@@ -1,0 +1,154 @@
+x-app: &app
+  restart: unless-stopped
+  security_opt: ["no-new-privileges:true"]
+  cap_drop: ["ALL"]
+  env_file:
+    - path: .env
+      required: false
+  volumes:
+    - secrets:/secrets:ro
+  depends_on:
+    init-secrets:
+      condition: service_completed_successfully
+
+x-game-env: &game-env
+  LLM_PROVIDER: ${LLM_PROVIDER:-fake}
+  SERVICE_HOST: 0.0.0.0
+  TRACE_ENABLED: "false"
+
+services:
+  init-secrets:
+    image: alpine:3.22
+    command: ["/bin/sh", "/init-secrets.sh"]
+    volumes:
+      - secrets:/secrets
+      - ./docker/init-secrets.sh:/init-secrets.sh:ro
+    security_opt: ["no-new-privileges:true"]
+    network_mode: none
+
+  web:
+    <<: *app
+    build: { context: ., dockerfile: docker/web.Dockerfile }
+    ports: ["3100:3100"]
+    environment:
+      NUXT_GATEWAY_URL: http://gateway:8300
+    depends_on:
+      init-secrets: { condition: service_completed_successfully }
+      gateway: { condition: service_healthy }
+    networks: [front]
+
+  gateway:
+    <<: *app
+    build: { context: ., dockerfile: docker/service.Dockerfile, args: { SERVICE: gateway } }
+    environment:
+      GATEWAY_HOST: 0.0.0.0
+      MYSTERY_URL: http://mystery:8301
+      KITCHEN_URL: http://kitchen:8302
+      QUIZ_URL: http://quiz:8303
+      SITE_URL: ${SITE_URL:-http://localhost:3100}
+      ALLOWED_ORIGINS: http://localhost:3100,http://127.0.0.1:3100,https://arcade.localhost
+      MAIL_HOST: mailpit
+      MAIL_PORT: "1025"
+      MAIL_SECURITY: none
+      MAIL_FROM: arcade@localhost
+      COOKIE_SECURE: "true"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8300/api/health', timeout=3)"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+    depends_on:
+      init-secrets: { condition: service_completed_successfully }
+      postgres: { condition: service_healthy }
+      redis: { condition: service_healthy }
+      mystery: { condition: service_healthy }
+      kitchen: { condition: service_healthy }
+      quiz: { condition: service_healthy }
+    networks: [front, back]
+
+  mystery:
+    <<: *app
+    build: { context: ., dockerfile: docker/service.Dockerfile, args: { SERVICE: mystery } }
+    environment: *game-env
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8301/health', timeout=3)"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+    depends_on:
+      init-secrets: { condition: service_completed_successfully }
+      postgres: { condition: service_healthy }
+    networks: [back]
+
+  kitchen:
+    <<: *app
+    build: { context: ., dockerfile: docker/service.Dockerfile, args: { SERVICE: kitchen } }
+    environment: *game-env
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8302/health', timeout=3)"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+    networks: [back]
+
+  quiz:
+    <<: *app
+    build: { context: ., dockerfile: docker/service.Dockerfile, args: { SERVICE: quiz } }
+    environment: *game-env
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8303/health', timeout=3)"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+    networks: [back]
+
+  postgres:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    security_opt: ["no-new-privileges:true"]
+    environment:
+      POSTGRES_USER: arcade
+      POSTGRES_DB: arcade
+      POSTGRES_PASSWORD_FILE: /secrets/db_password
+    volumes:
+      - secrets:/secrets:ro
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U arcade -d arcade"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+    depends_on:
+      init-secrets: { condition: service_completed_successfully }
+    networks: [back]
+
+  redis:
+    image: redis:8-alpine
+    restart: unless-stopped
+    security_opt: ["no-new-privileges:true"]
+    command: ["sh", "-c", ". /secrets/arcade.env && exec redis-server --requirepass \"$$REDIS_PASSWORD\" --save '' --appendonly no"]
+    volumes:
+      - secrets:/secrets:ro
+    healthcheck:
+      test: ["CMD-SHELL", ". /secrets/arcade.env && redis-cli -a \"$$REDIS_PASSWORD\" --no-auth-warning ping | grep PONG"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+    depends_on:
+      init-secrets: { condition: service_completed_successfully }
+    networks: [back]
+
+  mailpit:
+    image: axllent/mailpit:v1.27
+    restart: unless-stopped
+    security_opt: ["no-new-privileges:true"]
+    ports: ["127.0.0.1:8025:8025"]
+    networks: [back]
+
+networks:
+  front: {}
+  back: {}
+
+volumes:
+  secrets: {}
+  pgdata: {}

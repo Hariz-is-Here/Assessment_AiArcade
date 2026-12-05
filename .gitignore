@@ -1,0 +1,48 @@
+# Secrets: never commit
+.env
+.env.*
+!.env.example
+settings.json
+
+# Virtual environments and packages
+.venv/
+venv/
+__pycache__/
+*.pyc
+node_modules/
+
+# Nuxt build output
+frontend/.nuxt/
+frontend/.output/
+frontend/.data/
+frontend/dist
+
+# Databases, logs, traces, local data
+*.db
+*.db-shm
+*.db-wal
+*.sqlite3
+/data/
+/logs/
+/traces/
+*.log
+
+# Reports: scratch runs stay local. The submitted report files are committed on purpose,
+# because the grader reads reports/summary.json and reports/cost_report_<date>.csv/.md (brief 10.1).
+reports/raw/
+reports/scratch/
+
+# Eval scratch output (evals/results/<date>.json is committed, see brief 10.1)
+evals/results/scratch/
+
+# Installer build output
+build/
+dist/
+*.spec.bak
+
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+.pytest_cache/

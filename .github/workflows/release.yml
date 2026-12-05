@@ -1,0 +1,73 @@
+name: release
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    name: Build on ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-22.04]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - uses: actions/setup-node@v4
+        with: { node-version: "22", cache: npm, cache-dependency-path: frontend/package-lock.json }
+      - name: Install Inno Setup
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: if (-not (Test-Path "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe")) { choco install innosetup --no-progress -y }
+      - name: Build the installer (each service bundled from its own virtual environment)
+        shell: bash
+        run: |
+          VERSION="${GITHUB_REF_NAME#v}"
+          python installer/build.py --version "$VERSION"
+      - name: Smoke test the bundle with the practice model
+        shell: bash
+        env: { AIARCADE_PRACTICE_MODEL: "1" }
+        run: |
+          if [ "$RUNNER_OS" = "Windows" ]; then APPDATA="$RUNNER_TEMP/data" dist/AIArcade/AIArcade.exe & else XDG_DATA_HOME="$RUNNER_TEMP/data" dist/AIArcade/AIArcade & fi
+          for i in $(seq 1 120); do curl -s http://127.0.0.1:3100/api/health | grep -q '"quiz":true' && break; sleep 2; done
+          sleep 5
+          python scripts/e2e_check.py http://127.0.0.1:3100
+      - name: Check the installer contains no key, .env, settings or database
+        shell: bash
+        run: |
+          if find dist/AIArcade -name ".env" -o -name "settings.json" -o -name "secrets.json" -o -name "*.db" | grep .; then exit 1; fi
+          if grep -rIlE "(^|[^A-Za-z0-9-])sk-(proj-)?[A-Za-z0-9_-]{32,}" dist/AIArcade; then exit 1; fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: installer-${{ runner.os }}
+          path: |
+            dist/AIArcade-Setup-*.exe
+            dist/AIArcade-*.AppImage
+            dist/AIArcade-*.deb
+          if-no-files-found: error
+
+  release:
+    name: Publish the Release
+    needs: build
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { path: out, merge-multiple: true }
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: out/*
+          generate_release_notes: true
+          body: |
+            Download the installer for your computer. Nothing else to install: no Python, Node or Docker.
+            - **Windows 10/11:** `AIArcade-Setup-<version>.exe` (if Windows says "Windows protected your PC", click More info, then Run anyway)
+            - **Linux (Ubuntu 22.04+, Debian 12+):** `AIArcade-<version>.deb` (double-click, Install), or the `.AppImage` (allow executing as a program, then double-click)
+
+            The first time it starts, a pop-up asks for your own AI model key (with a Test key button), and optionally an email and app password for Forgot password.

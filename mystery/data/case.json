@@ -1,0 +1,107 @@
+{
+  "title": "Midnight at Seri Bayu",
+  "intro": "A monsoon storm has cut off Seri Bayu, an old colonial mansion in the Cameron Highlands. At midnight the butler finds tea tycoon Tan Sri Rashid Malik dead in his library, slumped over his desk. The road down the mountain is flooded until dawn. Five people were in the house. One of them did it.",
+  "victim": "Tan Sri Rashid Malik, 68, owner of Bayu Tea Estates",
+  "suspects": [
+    {
+      "id": "s1",
+      "name": "Puan Sri Aishah Malik",
+      "role": "The victim's wife",
+      "voice": "composed and formal, chooses every word carefully, never raises her voice",
+      "alibi": "Playing the piano in the music room from about 10:30 pm until the butler screamed",
+      "knows": ["Rashid had an appointment with his lawyer next week to change his will",
+                "Rashid had been sleeping badly and asked for chamomile tea most nights",
+                "Daniel Lim and Rashid argued loudly in the library after dinner"],
+      "hides": ["You argued with Rashid at 10 pm because he wanted to leave most of his money to the estate workers",
+                "You stopped playing the piano for about ten minutes around 11:15 pm to cry on the balcony"]
+    },
+    {
+      "id": "s2",
+      "name": "Daniel Lim",
+      "role": "The victim's business partner",
+      "voice": "smooth and friendly, a salesman's charm, laughs when he is nervous",
+      "alibi": "In the billiard room on a long phone call with a buyer in Singapore until midnight",
+      "knows": ["The company had a cash shortfall this quarter",
+                "Rashid asked for a full audit of the accounts last week",
+                "The conservatory has all kinds of plants that Rashid's late mother collected"],
+      "hides": ["You quietly moved company money into DL Holdings, a company you own, and Rashid's audit would have found it",
+                "Your phone call actually ended at 11:05 pm, not at midnight",
+                "You asked the butler for a pot of chamomile tea at 11:30 pm and said you would carry it to Rashid yourself"]
+    },
+    {
+      "id": "s3",
+      "name": "Dr Meera Nair",
+      "role": "The family doctor and an old friend",
+      "voice": "precise and clinical, but warm; uses medical words and then explains them",
+      "alibi": "Reading in the guest room upstairs from 10:45 pm",
+      "knows": ["Rashid had a weak heart and took his heart pills every morning",
+                "Foxglove leaves can stop a weak heart, and the symptoms look like a heart attack",
+                "She heard footsteps on the back stairs a little before midnight"],
+      "hides": ["Rashid had asked you to stop being his doctor because he wanted a second opinion",
+                "You went down to the kitchen for water at 11:20 pm and saw the kettle already boiling"]
+    },
+    {
+      "id": "s4",
+      "name": "Encik Farid Osman",
+      "role": "The butler, thirty years in service",
+      "voice": "quiet, loyal, old-fashioned politeness, calls everyone Tuan or Puan",
+      "alibi": "In the kitchen and the pantry all evening, then found the body at midnight",
+      "knows": ["Someone asked for chamomile tea for the Tan Sri at 11:30 pm",
+                "The side door to the garden was unlocked when he checked it at 11:50 pm",
+                "The Tan Sri locked the library ledger in his desk every night, but it was open on the desk"],
+      "hides": ["You fell asleep in the pantry chair for about twenty minutes after 11:30 pm",
+                "You have been borrowing small amounts from the household cash box to pay for your grandson's school"]
+    },
+    {
+      "id": "s5",
+      "name": "Sofia Malik",
+      "role": "The victim's niece, an art student",
+      "voice": "quick, sarcastic, a little rebellious, uses young people's slang",
+      "alibi": "Sketching the storm from the conservatory until about 11:30 pm, then went to bed",
+      "knows": ["When she left the conservatory, someone had been cutting the plants with garden scissors",
+                "Uncle Rashid told her at dinner that someone in the family was stealing from him",
+                "Daniel's shoes were muddy when she passed him in the corridor"],
+      "hides": ["You took your uncle's car keys to drive to a friend's party next weekend",
+                "You are failing your art course and your uncle had stopped paying your fees"]
+    }
+  ],
+  "rooms": [
+    {
+      "id": "r1", "name": "Library",
+      "description": "Dark wood shelves, a green desk lamp, rain beating on the tall windows. This is where the body was found.",
+      "clues": [
+        {"id": "c1", "text": "An overturned teacup on the desk. The spilled tea smells bitter and grassy, not like chamomile. Rashid's lips are tinged blue."},
+        {"id": "c2", "text": "The company ledger lies open on the desk. Three large payments to 'DL Holdings' are circled in red ink, with a note: 'Ask D. tomorrow.'"}
+      ]
+    },
+    {
+      "id": "r2", "name": "Kitchen",
+      "description": "A big stone kitchen with copper pots. The kettle is still warm.",
+      "clues": [
+        {"id": "c3", "text": "A tin labelled 'chamomile' holds a few chamomile flowers mixed with chopped dark green leaves that are not chamomile."},
+        {"id": "c4", "text": "The butler's order pad reads: '11:30 pm, chamomile tea for Tan Sri, requested by Mr Lim. Mr Lim will carry it up himself.'"}
+      ]
+    },
+    {
+      "id": "r3", "name": "Conservatory",
+      "description": "A glass room full of plants, the storm flashing overhead.",
+      "clues": [
+        {"id": "c5", "text": "A tall purple foxglove plant has three stems freshly cut. Garden scissors lie beside it."},
+        {"id": "c6", "text": "Muddy prints of a man's leather loafers lead from the foxglove to the side door and back into the house."}
+      ]
+    },
+    {
+      "id": "r4", "name": "Billiard room",
+      "description": "Green felt, cigar smoke, a half-finished glass of whisky.",
+      "clues": [
+        {"id": "c7", "text": "Daniel Lim's phone lies on the table. The call log shows his call to Singapore ended at 11:05 pm."}
+      ]
+    }
+  ],
+  "weapons": [
+    {"id": "w1", "name": "A brass letter opener"},
+    {"id": "w2", "name": "Foxglove in the chamomile tea"},
+    {"id": "w3", "name": "A heavy marble chess piece"},
+    {"id": "w4", "name": "A silk curtain cord"}
+  ]
+}

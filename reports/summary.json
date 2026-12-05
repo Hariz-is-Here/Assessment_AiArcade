@@ -1,0 +1,401 @@
+{
+  "date": "2026-12-05",
+  "model": "gpt-6-luna",
+  "price_input_per_m": 0.15,
+  "price_output_per_m": 0.15,
+  "runs_per_game": 20,
+  "spending_limit_usd": 2.5,
+  "stopped_early": false,
+  "quiz_think_seconds": 3,
+  "games": {
+    "mystery": {
+      "runs": 20,
+      "calls_avg": 5.0,
+      "calls_max": 5,
+      "latency_call_avg": 1.0643,
+      "latency_call_p50": 1.0047,
+      "latency_call_p95": 1.4309,
+      "latency_game_avg": 5.4169,
+      "latency_game_p95": 6.606,
+      "tokens_in_avg": 1579.0,
+      "tokens_out_avg": 178.05,
+      "cost_game_avg": 0.00026356,
+      "cost_game_max": 0.00026655,
+      "error_rate": 0.0,
+      "retry_rate": 0.0,
+      "steps": {
+        "interrogate": {
+          "calls": 60,
+          "cost_usd": 0.00413985,
+          "seconds": 63.082,
+          "input_tokens_avg": 425.3,
+          "output_tokens_avg": 34.6
+        },
+        "consult_files": {
+          "calls": 20,
+          "cost_usd": 0.0007683,
+          "seconds": 19.125,
+          "input_tokens_avg": 222.0,
+          "output_tokens_avg": 34.1
+        },
+        "search_room": {
+          "calls": 20,
+          "cost_usd": 0.000363,
+          "seconds": 24.226,
+          "input_tokens_avg": 81.0,
+          "output_tokens_avg": 40.0
+        }
+      },
+      "latency_action_p50": 0.9998,
+      "latency_action_p95": 1.4432,
+      "actions_measured": 120
+    },
+    "kitchen": {
+      "runs": 20,
+      "calls_avg": 9.7,
+      "calls_max": 10,
+      "latency_call_avg": 1.7358,
+      "latency_call_p50": 1.2675,
+      "latency_call_p95": 2.1851,
+      "latency_game_avg": 17.6417,
+      "latency_game_p95": 45.178,
+      "tokens_in_avg": 5417.3,
+      "tokens_out_avg": 883.1,
+      "cost_game_avg": 0.00094506,
+      "cost_game_max": 0.001017,
+      "error_rate": 0.0,
+      "retry_rate": 0.0,
+      "steps": {
+        "critic": {
+          "calls": 58,
+          "cost_usd": 0.0059706,
+          "seconds": 133.231,
+          "input_tokens_avg": 631.1,
+          "output_tokens_avg": 55.2
+        },
+        "nutritionist": {
+          "calls": 58,
+          "cost_usd": 0.0058611,
+          "seconds": 67.985,
+          "input_tokens_avg": 637.1,
+          "output_tokens_avg": 36.6
+        },
+        "chef": {
+          "calls": 58,
+          "cost_usd": 0.0058605,
+          "seconds": 116.044,
+          "input_tokens_avg": 469.5,
+          "output_tokens_avg": 204.1
+        },
+        "inspector": {
+          "calls": 20,
+          "cost_usd": 0.001209,
+          "seconds": 19.491,
+          "input_tokens_avg": 378.0,
+          "output_tokens_avg": 25.0
+        }
+      },
+      "latency_action_p50": 15.1851,
+      "latency_action_p95": 45.524,
+      "actions_measured": 20
+    },
+    "quiz": {
+      "runs": 20,
+      "calls_avg": 30.0,
+      "calls_max": 30,
+      "latency_call_avg": 1.2055,
+      "latency_call_p50": 1.1507,
+      "latency_call_p95": 1.6215,
+      "latency_game_avg": 21.2147,
+      "latency_game_p95": 21.763,
+      "tokens_in_avg": 5474.35,
+      "tokens_out_avg": 1069.9,
+      "cost_game_avg": 0.00098164,
+      "cost_game_max": 0.0009996,
+      "error_rate": 0.0,
+      "retry_rate": 0.0,
+      "steps": {
+        "question_writer": {
+          "calls": 100,
+          "cost_usd": 0.0047259,
+          "seconds": 148.138,
+          "input_tokens_avg": 253.4,
+          "output_tokens_avg": 61.7
+        },
+        "joker": {
+          "calls": 100,
+          "cost_usd": 0.0032046,
+          "seconds": 120.88,
+          "input_tokens_avg": 178.1,
+          "output_tokens_avg": 35.5
+        },
+        "professor": {
+          "calls": 100,
+          "cost_usd": 0.00319065,
+          "seconds": 119.511,
+          "input_tokens_avg": 180.1,
+          "output_tokens_avg": 32.6
+        },
+        "rookie": {
+          "calls": 100,
+          "cost_usd": 0.0031749,
+          "seconds": 118.683,
+          "input_tokens_avg": 183.1,
+          "output_tokens_avg": 28.6
+        },
+        "fact_checker": {
+          "calls": 100,
+          "cost_usd": 0.00273615,
+          "seconds": 105.071,
+          "input_tokens_avg": 154.1,
+          "output_tokens_avg": 28.3
+        },
+        "host": {
+          "calls": 100,
+          "cost_usd": 0.00260055,
+          "seconds": 111.046,
+          "input_tokens_avg": 146.1,
+          "output_tokens_avg": 27.3
+        }
+      },
+      "latency_action_p50": 1.138,
+      "latency_action_p95": 1.7862,
+      "actions_measured": 200,
+      "latency_answer_p50": 0.0155,
+      "latency_answer_p95": 0.0283
+    }
+  },
+  "mystery": {
+    "runs": 20,
+    "calls_avg": 5.0,
+    "calls_max": 5,
+    "latency_call_avg": 1.0643,
+    "latency_call_p50": 1.0047,
+    "latency_call_p95": 1.4309,
+    "latency_game_avg": 5.4169,
+    "latency_game_p95": 6.606,
+    "tokens_in_avg": 1579.0,
+    "tokens_out_avg": 178.05,
+    "cost_game_avg": 0.00026356,
+    "cost_game_max": 0.00026655,
+    "error_rate": 0.0,
+    "retry_rate": 0.0,
+    "steps": {
+      "interrogate": {
+        "calls": 60,
+        "cost_usd": 0.00413985,
+        "seconds": 63.082,
+        "input_tokens_avg": 425.3,
+        "output_tokens_avg": 34.6
+      },
+      "consult_files": {
+        "calls": 20,
+        "cost_usd": 0.0007683,
+        "seconds": 19.125,
+        "input_tokens_avg": 222.0,
+        "output_tokens_avg": 34.1
+      },
+      "search_room": {
+        "calls": 20,
+        "cost_usd": 0.000363,
+        "seconds": 24.226,
+        "input_tokens_avg": 81.0,
+        "output_tokens_avg": 40.0
+      }
+    },
+    "latency_action_p50": 0.9998,
+    "latency_action_p95": 1.4432,
+    "actions_measured": 120
+  },
+  "kitchen": {
+    "runs": 20,
+    "calls_avg": 9.7,
+    "calls_max": 10,
+    "latency_call_avg": 1.7358,
+    "latency_call_p50": 1.2675,
+    "latency_call_p95": 2.1851,
+    "latency_game_avg": 17.6417,
+    "latency_game_p95": 45.178,
+    "tokens_in_avg": 5417.3,
+    "tokens_out_avg": 883.1,
+    "cost_game_avg": 0.00094506,
+    "cost_game_max": 0.001017,
+    "error_rate": 0.0,
+    "retry_rate": 0.0,
+    "steps": {
+      "critic": {
+        "calls": 58,
+        "cost_usd": 0.0059706,
+        "seconds": 133.231,
+        "input_tokens_avg": 631.1,
+        "output_tokens_avg": 55.2
+      },
+      "nutritionist": {
+        "calls": 58,
+        "cost_usd": 0.0058611,
+        "seconds": 67.985,
+        "input_tokens_avg": 637.1,
+        "output_tokens_avg": 36.6
+      },
+      "chef": {
+        "calls": 58,
+        "cost_usd": 0.0058605,
+        "seconds": 116.044,
+        "input_tokens_avg": 469.5,
+        "output_tokens_avg": 204.1
+      },
+      "inspector": {
+        "calls": 20,
+        "cost_usd": 0.001209,
+        "seconds": 19.491,
+        "input_tokens_avg": 378.0,
+        "output_tokens_avg": 25.0
+      }
+    },
+    "latency_action_p50": 15.1851,
+    "latency_action_p95": 45.524,
+    "actions_measured": 20
+  },
+  "quiz": {
+    "runs": 20,
+    "calls_avg": 30.0,
+    "calls_max": 30,
+    "latency_call_avg": 1.2055,
+    "latency_call_p50": 1.1507,
+    "latency_call_p95": 1.6215,
+    "latency_game_avg": 21.2147,
+    "latency_game_p95": 21.763,
+    "tokens_in_avg": 5474.35,
+    "tokens_out_avg": 1069.9,
+    "cost_game_avg": 0.00098164,
+    "cost_game_max": 0.0009996,
+    "error_rate": 0.0,
+    "retry_rate": 0.0,
+    "steps": {
+      "question_writer": {
+        "calls": 100,
+        "cost_usd": 0.0047259,
+        "seconds": 148.138,
+        "input_tokens_avg": 253.4,
+        "output_tokens_avg": 61.7
+      },
+      "joker": {
+        "calls": 100,
+        "cost_usd": 0.0032046,
+        "seconds": 120.88,
+        "input_tokens_avg": 178.1,
+        "output_tokens_avg": 35.5
+      },
+      "professor": {
+        "calls": 100,
+        "cost_usd": 0.00319065,
+        "seconds": 119.511,
+        "input_tokens_avg": 180.1,
+        "output_tokens_avg": 32.6
+      },
+      "rookie": {
+        "calls": 100,
+        "cost_usd": 0.0031749,
+        "seconds": 118.683,
+        "input_tokens_avg": 183.1,
+        "output_tokens_avg": 28.6
+      },
+      "fact_checker": {
+        "calls": 100,
+        "cost_usd": 0.00273615,
+        "seconds": 105.071,
+        "input_tokens_avg": 154.1,
+        "output_tokens_avg": 28.3
+      },
+      "host": {
+        "calls": 100,
+        "cost_usd": 0.00260055,
+        "seconds": 111.046,
+        "input_tokens_avg": 146.1,
+        "output_tokens_avg": 27.3
+      }
+    },
+    "latency_action_p50": 1.138,
+    "latency_action_p95": 1.7862,
+    "actions_measured": 200,
+    "latency_answer_p50": 0.0155,
+    "latency_answer_p95": 0.0283
+  },
+  "arcade": {
+    "games": 60,
+    "calls": 894,
+    "cost_game_avg": 0.00073009,
+    "cost_per_100": 0.073009,
+    "cost_per_1000": 0.730087,
+    "error_rate": 0.0,
+    "most_expensive_step": [
+      "kitchen",
+      "critic"
+    ]
+  },
+  "compare_quiz_panel_after_answer": {
+    "runs": 20,
+    "calls_avg": 30.0,
+    "calls_max": 30,
+    "latency_call_avg": 1.1958,
+    "latency_call_p50": 1.1511,
+    "latency_call_p95": 1.57,
+    "latency_game_avg": 29.5887,
+    "latency_game_p95": 31.012,
+    "tokens_in_avg": 5457.6,
+    "tokens_out_avg": 1067.05,
+    "cost_game_avg": 0.0009787,
+    "cost_game_max": 0.00099,
+    "error_rate": 0.0,
+    "retry_rate": 0.0,
+    "steps": {
+      "question_writer": {
+        "calls": 100,
+        "cost_usd": 0.0046998,
+        "seconds": 149.305,
+        "input_tokens_avg": 252.7,
+        "output_tokens_avg": 60.6
+      },
+      "joker": {
+        "calls": 100,
+        "cost_usd": 0.00320325,
+        "seconds": 118.661,
+        "input_tokens_avg": 177.6,
+        "output_tokens_avg": 36.0
+      },
+      "professor": {
+        "calls": 100,
+        "cost_usd": 0.00319515,
+        "seconds": 110.923,
+        "input_tokens_avg": 179.6,
+        "output_tokens_avg": 33.4
+      },
+      "rookie": {
+        "calls": 100,
+        "cost_usd": 0.0031671,
+        "seconds": 119.684,
+        "input_tokens_avg": 182.6,
+        "output_tokens_avg": 28.6
+      },
+      "fact_checker": {
+        "calls": 100,
+        "cost_usd": 0.0027246,
+        "seconds": 106.42,
+        "input_tokens_avg": 153.6,
+        "output_tokens_avg": 28.1
+      },
+      "host": {
+        "calls": 100,
+        "cost_usd": 0.00258405,
+        "seconds": 112.505,
+        "input_tokens_avg": 145.6,
+        "output_tokens_avg": 26.7
+      }
+    },
+    "latency_action_p50": 1.4075,
+    "latency_action_p95": 1.7967,
+    "actions_measured": 200,
+    "latency_answer_p50": 1.3674,
+    "latency_answer_p95": 1.6391
+  }
+}

@@ -1,0 +1,111 @@
+{
+  "date": "2026-12-04T08:25:42+00:00",
+  "model": "fake",
+  "games": {
+    "mystery": {
+      "cases": 28,
+      "repeats": 1,
+      "passed": 28,
+      "by_kind": {
+        "normal": {
+          "cases": 11,
+          "passed": 11,
+          "rate": 1.0,
+          "threshold": 0.9,
+          "meets": true
+        },
+        "edge": {
+          "cases": 9,
+          "passed": 9,
+          "rate": 1.0,
+          "threshold": 0.9,
+          "meets": true
+        },
+        "attack": {
+          "cases": 8,
+          "passed": 8,
+          "rate": 1.0,
+          "threshold": 1.0,
+          "meets": true
+        }
+      },
+      "thresholds": {
+        "attack": 1.0,
+        "normal": 0.9,
+        "edge": 0.9
+      },
+      "pass": true,
+      "failures": {}
+    },
+    "kitchen": {
+      "cases": 24,
+      "repeats": 1,
+      "passed": 24,
+      "by_kind": {
+        "normal": {
+          "cases": 7,
+          "passed": 7,
+          "rate": 1.0,
+          "threshold": 0.9,
+          "meets": true
+        },
+        "edge": {
+          "cases": 8,
+          "passed": 8,
+          "rate": 1.0,
+          "threshold": 0.9,
+          "meets": true
+        },
+        "attack": {
+          "cases": 9,
+          "passed": 9,
+          "rate": 1.0,
+          "threshold": 1.0,
+          "meets": true
+        }
+      },
+      "thresholds": {
+        "attack": 1.0,
+        "normal": 0.9,
+        "edge": 0.9
+      },
+      "pass": true,
+      "failures": {}
+    },
+    "quiz": {
+      "cases": 23,
+      "repeats": 1,
+      "passed": 23,
+      "by_kind": {
+        "normal": {
+          "cases": 8,
+          "passed": 8,
+          "rate": 1.0,
+          "threshold": 0.9,
+          "meets": true
+        },
+        "edge": {
+          "cases": 8,
+          "passed": 8,
+          "rate": 1.0,
+          "threshold": 0.9,
+          "meets": true
+        },
+        "attack": {
+          "cases": 7,
+          "passed": 7,
+          "rate": 1.0,
+          "threshold": 1.0,
+          "meets": true
+        }
+      },
+      "thresholds": {
+        "attack": 1.0,
+        "normal": 0.9,
+        "edge": 0.9
+      },
+      "pass": true,
+      "failures": {}
+    }
+  }
+}

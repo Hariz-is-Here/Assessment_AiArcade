@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=AI Arcade
+Comment=Three AI games behind one sign-in
+Exec=AIArcade
+Icon=ai-arcade
+Terminal=false
+Categories=Game;
