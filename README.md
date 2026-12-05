@@ -17,7 +17,7 @@ Muhammad Hariz Bin Zulkarnain ([Hariz-is-Here](https://github.com/Hariz-is-Here)
 You need nothing else: no Python, Node or Docker. You do need your own AI model API key (OpenAI, or any
 OpenAI-compatible provider).
 
-1. Open the repository's **Releases** page and download the installer for your computer:
+1. Open the repository's [**Releases** page](https://github.com/Hariz-is-Here/Assessment_AiArcade/releases) and download the installer for your computer:
    - **Windows 10/11:** `AIArcade-Setup-<version>.exe`. If Windows says "Windows protected your PC", click **More info**, then **Run anyway** (the installer is not code-signed).
    - **Linux (Ubuntu 22.04+, Debian 12+):** `AIArcade-<version>.deb` (double-click, Install), or the `.AppImage` (right-click, Properties, allow executing as a program, then double-click).
 2. Open **AI Arcade** from the Start menu or your applications menu.

@@ -18,7 +18,7 @@
 ## Set up (once)
 
 ```bash
-git clone https://github.com/Hariz-is-Here/<repository>.git ai-arcade
+git clone https://github.com/Hariz-is-Here/Assessment_AiArcade.git ai-arcade
 cd ai-arcade
 conda activate game
 python scripts/setup.py
