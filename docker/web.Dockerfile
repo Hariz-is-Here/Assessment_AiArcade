@@ -10,6 +10,7 @@ ENV NODE_ENV=production PORT=3100 HOST=0.0.0.0
 WORKDIR /web
 COPY --from=build /web/.output ./.output
 COPY docker/entrypoint.sh /entrypoint.sh
+RUN chmod 0555 /entrypoint.sh
 USER node
 EXPOSE 3100
 ENTRYPOINT ["/entrypoint.sh"]
